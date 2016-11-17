@@ -17,7 +17,7 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 ## How you can help in adding features
 
-1) Check is the feature already on roadmap or [Wefork issues](https://github.com/wefork/wekan)
+1) Check is the feature already on roadmap or [Wefork issues](https://github.com/wefork/wekan/issues)
 
 2) If not, create new Wefork issue. Please add info about:
 
@@ -30,7 +30,7 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 - Install Wekan fork from source to your computer.
 - Read Wekan fork source code.
-- Ask questions in Wekan fork Rocket.Chat that is linked [Wekan fork readme](https://github.com/wefork/wekan). You can ask anything, we are here to help.
+- Ask questions at our [Rocket.Chat][rocket_chat]. You can ask anything, we are here to help.
 - Read Meteor documentation.
 - Keep list of your contributions on your personal website.
 - Keep track of time it takes to implement each part of a feature, so you can estimate what time it would take to implement similar feature. After implementing feature, review your estimate was it correct, make improvements to your process and estimates, also keeping enough time allocated in estimate if something is harder to implement. Employers look for coders with proven track record.
@@ -51,4 +51,6 @@ There is no problem adding optional features that can be turned on and off in Se
 
 ## Do you accept donations or sponsors for features to motivate developers?
 
-Yes, please come to our Rocket.Chat chat that is linked at [Wekan fork readme](https://github.com/wefork/wekan) to discuss details.
+Yes, please come to our [Rocket.Chat][rocket_chat] to discuss details.
+
+[rocket_chat]: https://chat.indie.host/channel/wekan
