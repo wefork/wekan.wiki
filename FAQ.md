@@ -41,11 +41,13 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 4) If you'd like to try to implement feature
 
-- Add comment to issue that you are working on that.
+- Assign issue to yourself.
 - When you have progress on issue, add comment to that issue.
-- Add pull request against devel branch, and reference that issue.
+- Add pull request against devel branch, and reference that issue. Add more commits to same pull request when you have more progress.
 - When @xet7 or somebody else have reviewed and tested it, and @dwrencha has checked does it need to be turned off on Sandstorm, it becomes part of official version.
 - Then @xet7 or somebody else will close the issue.
+
+If you find that you don't have time to implement feature, please add details how far you got during implementation and add your work-in-progress code as pull request, and unassign yourself from issue.
 
 There is no problem adding optional features that can be turned on and off in Settings.
 
