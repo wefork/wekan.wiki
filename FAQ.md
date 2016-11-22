@@ -1,6 +1,6 @@
 ## What is Wekan fork / Wefork?
 
-Wekan fork was created because there were no pull requests reviewed and integrated at original [Wekan git repo](https://github.com/wekan/wekan) for some months. We are happy to merge back if main developer @mquendalle becames more active. We are not aware of any other actively maintained forks of Wekan.
+Wekan fork was created because there were no pull requests reviewed and integrated at original [Wekan git repo](https://github.com/wekan/wekan) for some months. We are happy to merge back if main developer @mquandalle becomes more active. We are not aware of any other actively maintained forks of Wekan.
 
 ## Who uses Wekan fork?
 
@@ -17,7 +17,7 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 ## How you can help in adding features
 
-1) Check is the feature already on roadmap or [Wefork issues](https://github.com/wefork/wekan/issues)
+1) Check if the feature is already on the roadmap or [Wefork issues](https://github.com/wefork/wekan/issues)
 
 2) If not, create new Wefork issue. Please add info about:
 
