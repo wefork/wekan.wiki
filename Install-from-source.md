@@ -12,6 +12,8 @@ https://github.com/wefork/wekan/issues/35
 
 Uses Ubuntu 16.04 server.
 
+(Some user reported that after installing meteor and running command meteor on wekan directory did get it running, it's not tested yet).
+
 ```bash
 # wefork-build.sh
 
