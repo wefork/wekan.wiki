@@ -2,6 +2,10 @@
 
 IN PROGRESS, NOT READY YET.
 
+Generally, for example Ubuntu 16.04 VM, install Wefork
+from source. You need websockets enabled on your VM.
+For Caddy webserver, ports 80 and 443 need to be open.
+
 Status:
 
 https://github.com/wefork/wekan/issues/35
