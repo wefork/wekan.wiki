@@ -1,15 +1,27 @@
 ## What is Wekan fork / Wefork?
 
-Wekan fork was created because there were no pull requests reviewed and integrated at original [Wekan git repo](https://github.com/wekan/wekan) for some months. We are happy to merge back if main developer @mquandalle becomes more active. We are not aware of any other actively maintained forks of Wekan.
+Wefork was created because there were no pull requests reviewed and integrated at original [Wekan git repo](https://github.com/wekan/wekan) for some months. We are happy to merge back if main developer @mquandalle becomes more active.
 
-## Who uses Wekan fork?
+## Why you should use Wefork?
+
+Wefork includes many bugfixes and features. We are not aware of any other actively maintained forks of Wekan.
+
+## Who uses Wefork?
 
 - [Sandstorm](https://sandstorm.io) developers have direct commit access and have committed to maintaining it for their Open Source users and Enterprise customers.
 - For original Wekan, there has been feature requests from individuals, and also from corporate users that use Wekan behind their firewall, installed locally for data privacy reasons.
 
-## Where is all Wekan fork info currently?
+## Why some are still not using Wefork?
 
-[Wekan fork readme](https://github.com/wefork/wekan) - Links to Wekan fork announcement, roadmap, Rocket.Chat chat, supported platforms.
+They are waiting for some platforms or features to be added.
+
+## Where is all Wefork info currently?
+
+[README - Links to Wekan fork announcement, roadmap, Rocket.Chat chat, supported platforms.](https://github.com/wefork/wekan)
+
+## Where is latest code?
+
+Latest code is in devel branch, and it's currently used on production. See also [issue about master and devel branch](https://github.com/wefork/wekan/issues/34).
 
 ## Is there a plugin system?
 
