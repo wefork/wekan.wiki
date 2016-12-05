@@ -33,7 +33,7 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 2) If not, create new Wefork issue. Please add info about:
 
-- Already existing original Wekan project issues, pull requests, forum discussions etc.
+- Already existing original Wekan project issues, pull requests, existing code repos somewhere, forum discussions etc.
 - Text description or image how the feature should work.
 - Links to previous discussion about it on original Wekan forums or elsewhere.
 - If possible, links to documentation that would help in implementing feature.
