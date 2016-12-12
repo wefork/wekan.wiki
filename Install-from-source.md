@@ -1,7 +1,5 @@
 ## Install from source
 
-IN PROGRESS, NOT READY YET.
-
 Generally, for example Ubuntu 16.04 VM, install Wefork
 from source. You need websockets enabled on your VM.
 For Caddy webserver, ports 80 and 443 need to be open.
@@ -15,35 +13,31 @@ Uses Ubuntu 16.04 server.
 (Some user reported that after installing meteor and running command meteor on wekan directory did get it running, it's not tested yet).
 
 ```bash
-# wefork-build.sh
-
+sudo apt install nodejs
+cd /usr/bin
+sudo ln -s nodejs node
+sudo npm -g install npm
+sudo npm -g install n
+sudo n 0.10.48
+sudo npm install -g node-gyp
+sudo npm install -g fibers
+curl https://install.meteor.com/ | sh
+mkdir ~/repos
+cd ~/repos
 git clone https://github.com/wefork/wekan
 cd wekan
-## OPTIONAL: test pull request
-#git checkout -b dwrensha-profile-bugfix devel
-#git pull https://github.com/dwrensha/wekan.git profile-bugfix
+#### OPTIONAL: test pull request
+##git checkout -b dwrensha-profile-bugfix devel
+##git pull https://github.com/dwrensha/wekan.git profile-bugfix
 
-# THESE 2 ONLY ON FIRST INSTALL
-#sudo npm install -g node-gyp
-#sudo npm install -g fibers
-npm install
-meteor update --release 1.3.5.1
-rm -rf .build
-meteor build .build --directory
-cd .build/bundle/programs/server
-npm install
-cd ../../../../..
-echo "Build done. Starting wefork server."
-./wefork.sh
 
-# wefork.sh
-
-cd ~/repos/wekan/.build/bundle
+#### NEXT LINES ARE NEEDED TO START WEKAN EVERY TIME
+cd ~/repos/wekan
 export MONGO_URL='mongodb://127.0.0.1:27017/admin'
 export ROOT_URL='https://wekan.example.com'
 export MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
 export PORT=9595
-node main.js
+meteor
 ```
 
 I use this Caddyfile on Ubuntu 16.04 server:
