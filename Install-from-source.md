@@ -46,14 +46,14 @@ npm install
 cd ../../../../..
 
 #### NEXT LINES ARE NEEDED TO START WEKAN EVERY TIME, ADD TO ~/repos/run-wefork.sh
-cd ~/repos/wekan
+cd ~/repos/wekan/.build/bundle
 export MONGO_URL='mongodb://127.0.0.1:27017/admin'
 # Production: https://wekan.example.com
 # Local: http://localhost
 export ROOT_URL='https://wekan.example.com'
 export MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
 export PORT=3000
-meteor
+node main.js
 ```
 
 I use this Caddyfile on Ubuntu 16.04 server:
