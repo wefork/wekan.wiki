@@ -28,17 +28,17 @@ sudo n 0.10.48
 sudo npm install -g node-gyp
 sudo npm install -g fibers
 # Meteor 1.3.5.1
-curl https://install.meteor.com/ | sh
-# Wefork
 mkdir ~/repos
 cd ~/repos
+git clone --recursive https://github.com/meteor/meteor.git -b release-1.3.5
+sudo ln -s ~/repos/meteor/meteor /usr/local/bin/meteor
+# Wefork
 git clone https://github.com/wefork/wekan
 cd wekan
 #### OPTIONAL: test pull request
 ##git checkout -b dwrensha-profile-bugfix devel
 ##git pull https://github.com/dwrensha/wekan.git profile-bugfix
 npm install
-meteor update --release 1.3.5.1
 rm -rf .build
 meteor build .build --directory
 cd .build/bundle/programs/server
@@ -52,6 +52,7 @@ export MONGO_URL='mongodb://127.0.0.1:27017/admin'
 # Local: http://localhost
 export ROOT_URL='https://wekan.example.com'
 export MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
+# This is local port where Wekan Node.js runs, same as below on Caddyfile settings.
 export PORT=3000
 node main.js
 ```
