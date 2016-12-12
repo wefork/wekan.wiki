@@ -19,7 +19,7 @@ sudo apt install -y mongodb-org
 sudo systemctl start mongod
 sudo systemctl enable mongod
 # Node.js 0.10.48
-sudo apt install build-essential nodejs
+sudo apt install build-essential nodejs npm
 cd /usr/bin
 sudo ln -s nodejs node
 sudo npm -g install npm
