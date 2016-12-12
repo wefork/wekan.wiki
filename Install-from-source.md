@@ -11,6 +11,14 @@ https://github.com/wefork/wekan/issues/35
 Uses Ubuntu 16.04 server.
 
 ```bash
+# MongoDB for Ubuntu 16.04
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6
+echo "deb http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
+sudo apt update
+sudo apt install -y mongodb-org
+sudo systemctl start mongod
+sudo systemctl enable mongod
+# Node.js 0.10.48
 sudo apt install build-essential nodejs
 cd /usr/bin
 sudo ln -s nodejs node
@@ -19,7 +27,9 @@ sudo npm -g install n
 sudo n 0.10.48
 sudo npm install -g node-gyp
 sudo npm install -g fibers
+# Meteor 1.3.5.1
 curl https://install.meteor.com/ | sh
+# Wefork
 mkdir ~/repos
 cd ~/repos
 git clone https://github.com/wefork/wekan
@@ -27,14 +37,22 @@ cd wekan
 #### OPTIONAL: test pull request
 ##git checkout -b dwrensha-profile-bugfix devel
 ##git pull https://github.com/dwrensha/wekan.git profile-bugfix
+npm install
+meteor update --release 1.3.5.1
+rm -rf .build
+meteor build .build --directory
+cd .build/bundle/programs/server
+npm install
+cd ../../../../..
 
-
-#### NEXT LINES ARE NEEDED TO START WEKAN EVERY TIME
+#### NEXT LINES ARE NEEDED TO START WEKAN EVERY TIME, ADD TO ~/repos/run-wefork.sh
 cd ~/repos/wekan
 export MONGO_URL='mongodb://127.0.0.1:27017/admin'
+# Production: https://wekan.example.com
+# Local: http://localhost
 export ROOT_URL='https://wekan.example.com'
 export MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
-export PORT=9595
+export PORT=3000
 meteor
 ```
 
@@ -42,7 +60,7 @@ I use this Caddyfile on Ubuntu 16.04 server:
 
 ```
 wekan.example.com {
-        proxy / 127.0.0.1:9595 {
+        proxy / 127.0.0.1:3000 {
                 websocket
         }
 }
