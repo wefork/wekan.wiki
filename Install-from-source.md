@@ -11,7 +11,7 @@ https://github.com/wefork/wekan/issues/35
 Uses Ubuntu 16.04 server.
 
 ```bash
-sudo apt install nodejs
+sudo apt install build-essential nodejs
 cd /usr/bin
 sudo ln -s nodejs node
 sudo npm -g install npm
