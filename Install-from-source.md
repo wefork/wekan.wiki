@@ -4,10 +4,6 @@ Generally, for example Ubuntu 16.04 VM, install Wefork
 from source. You need websockets enabled on your VM.
 For Caddy webserver, ports 80 and 443 need to be open.
 
-Status:
-
-https://github.com/wefork/wekan/issues/35
-
 Uses Ubuntu 16.04 server.
 
 ```bash
@@ -43,8 +39,12 @@ rm -rf .build
 meteor build .build --directory
 cd .build/bundle/programs/server
 npm install
-cd ../../../../..
+cd ~/repos
+```
 
+## Run Wefork
+
+```
 #### NEXT LINES ARE NEEDED TO START WEKAN EVERY TIME, ADD TO ~/repos/run-wefork.sh
 cd ~/repos/wekan/.build/bundle
 export MONGO_URL='mongodb://127.0.0.1:27017/admin'
@@ -56,6 +56,23 @@ export MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
 export PORT=3000
 node main.js
 ```
+
+## Rebuild source after changes
+
+```
+cd ~/repos/wekan
+# CHANGES ON NEXT LINE: git pull, etc
+git pull
+# Continue rebuild
+npm install
+rm -rf .build
+meteor build .build --directory
+cd .build/bundle/programs/server
+npm install
+cd ~/repos
+```
+
+## Caddy webserver config
 
 I use this Caddyfile on Ubuntu 16.04 server:
 
