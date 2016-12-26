@@ -42,7 +42,7 @@ npm install
 cd ~/repos
 ```
 
-## Add script for running Wefork
+## Running Wefork manually
 
 Add to ~/repos/run-wefork.sh
 
