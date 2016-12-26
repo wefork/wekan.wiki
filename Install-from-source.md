@@ -46,7 +46,7 @@ cd ~/repos
 
 Add to ~/repos/run-wefork.sh
 
-```
+```bash
 cd ~/repos/wekan/.build/bundle
 export MONGO_URL='mongodb://127.0.0.1:27017/admin'
 # Production: https://example.com/wekan
@@ -59,17 +59,17 @@ node main.js
 ```
 
 If you are running it in an IP address, you may need for example
-```
+```bash
 export ROOT_URL='http://192.168.1.100:3000'
 export PORT=3000
 ```
 
 Make it executeable:
-```
+```bash
 chmod +x ~/repos/run-wefork.sh
 ```
 You could run it manually with:
-```
+```bash
 cd ~/repos
 ./run-wefork.sh
 ```
@@ -115,7 +115,7 @@ WantedBy=multi-user.target
 
 ```
 Start Wekan and enable service, change to your username where Wekan files are:
-```
+```bash
 sudo systemctl daemon-reload
 sudo systemctl start wekan@username
 sudo systemctl enable wekan@username
@@ -123,7 +123,7 @@ sudo systemctl enable wekan@username
 
 ## Rebuild source after changes
 
-```
+```bash
 sudo systemctl stop caddy@username
 cd ~/repos/wekan
 git pull
@@ -138,28 +138,26 @@ sudo systemctl start caddy@username
 
 ## Caddy webserver config
 
-Create directory for caddy:
-```
-mkdir ~/caddy
+Create directory for caddy, website and logs:
+```bash
+mkdir -p ~/caddy/example.com ~/caddy/logs
 ```
 
 Add this config to ~/caddy/Caddyfile
 
 There's also some extra examples.
 
-```
+```bash
 example.com {
         root /home/username/caddy/example.com
         # Static website, markdown or html
         ext .md .html
-}
 
-example.com/wekan {
-        proxy / 127.0.0.1:3000 {
+        proxy /wekan 127.0.0.1:3000 {
                 websocket
         }
 
-	log /home/username/caddy-logs/wekan-access.log {
+	log /home/username/caddy/logs/wekan-access.log {
 	    rotate {
 		size 100 # Rotate after 100 MB
 		age  7   # Keep log files for 7 days
@@ -167,13 +165,12 @@ example.com/wekan {
 	    }
 	}
 	errors {
-		log /home/username/caddy-logs/wekan-error.log {
+		log /home/username/caddy/logs/wekan-error.log {
 			size 100 # Rotate after 100 MB
 			age  7   # Keep log files for 7 days
 			keep 52  # Keep at most 52 log files
 		}
 	}
-
 }
 
 example.com/files {
