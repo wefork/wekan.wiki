@@ -58,6 +58,12 @@ export PORT=3000
 node main.js
 ```
 
+If you are running it in an IP address, you may need for example
+```
+export ROOT_URL='http://192.168.1.100:3000'
+export PORT=3000
+```
+
 Make it executeable:
 ```
 chmod +x ~/repos/run-wefork.sh
