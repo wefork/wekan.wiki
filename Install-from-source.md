@@ -84,7 +84,7 @@ Wants=network-online.target
 Wants=systemd-networkd-wait-online.service
 
 [Service]
-; run user and group for caddy
+; run user and group for Wekan
 User=username
 Group=username
 ExecStart=/home/username/repos/wekan/run-wefork.sh
@@ -103,8 +103,6 @@ LimitNPROC=64
 PrivateTmp=true
 PrivateDevices=true
 ProtectSystem=full
-CapabilityBoundingSet=CAP_NET_BIND_SERVICE
-AmbientCapabilities=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
 
 [Install]
@@ -180,11 +178,16 @@ StartLimitInterval=86400
 StartLimitBurst=5
 RestartSec=10
 ExecReload=/bin/kill -USR1 $MAINPID
-RestartSec=10
+; limit the number of file descriptors, see `man systemd.exec` for more limit settings
+LimitNOFILE=1048576
+LimitNPROC=64
 ; create a private temp folder that is not shared with other processes
 PrivateTmp=true
-; limit the number of file descriptors, see `man systemd.exec` for more limit settings
-LimitNOFILE=8192
+PrivateDevices=true
+ProtectSystem=full
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
 
 [Install]
 WantedBy=multi-user.target
