@@ -42,7 +42,7 @@ npm install
 cd ~/repos
 ```
 
-## Run Wefork
+## Add script for running Wefork
 
 Add to ~/repos/run-wefork.sh
 
@@ -62,7 +62,7 @@ Make it executeable:
 ```
 chmod +x ~/repos/run-wefork.sh
 ```
-You can run it manually with:
+You could run it manually with:
 ```
 cd ~/repos
 ./run-wefork.sh
