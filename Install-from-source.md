@@ -84,29 +84,29 @@ Wants=network-online.target
 Wants=systemd-networkd-wait-online.service
 
 [Service]
-; run user and group for Wekan
-User=username
-Group=username
-ExecStart=/home/username/repos/wekan/run-wefork.sh
+ExecStart=/usr/local/bin/node /home/user/repos/wekan/.build/bundle/main.js
 Restart=on-failure
 StartLimitInterval=86400
 StartLimitBurst=5
 RestartSec=10
 ExecReload=/bin/kill -USR1 $MAINPID
 RestartSec=10
-; create a private temp folder that is not shared with other processes
-PrivateTmp=true
-; limit the number of file descriptors, see `man systemd.exec` for more limit settings
-LimitNOFILE=1048576
-LimitNPROC=64
-; create a private temp folder that is not shared with other processes
-PrivateTmp=true
-PrivateDevices=true
-ProtectSystem=full
-NoNewPrivileges=true
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=Wekan
+User=username
+Group=username
+Environment=NODE_ENV=production
+Environment=PWD=/home/username/repos/wekan/.build/bundle
+Environment=PORT=3000
+Environment=HTTP_FORWARDED_COUNT=1
+Environment=MONGO_URL=mongodb://127.0.0.1:27017/admin
+Environment=ROOT_URL=https://example.com/wekan
+Environment=MAIL_URL='smtp://user:pass@mailserver.example.com:25/'
 
 [Install]
 WantedBy=multi-user.target
+
 ```
 Start Wekan and enable service, change to your username where Wekan files are:
 ```
@@ -139,11 +139,41 @@ mkdir ~/caddy
 
 Add this config to ~/caddy/Caddyfile
 
+There's also some extra examples.
+
 ```
+example.com {
+        root /home/username/caddy/example.com
+        # Static website, markdown or html
+        ext .md .html
+}
+
 example.com/wekan {
         proxy / 127.0.0.1:3000 {
                 websocket
         }
+
+	log /home/username/caddy-logs/wekan-access.log {
+	    rotate {
+		size 100 # Rotate after 100 MB
+		age  7   # Keep log files for 7 days
+		keep 52  # Keep at most 52 log files
+	    }
+	}
+	errors {
+		log /home/username/caddy-logs/wekan-error.log {
+			size 100 # Rotate after 100 MB
+			age  7   # Keep log files for 7 days
+			keep 52  # Keep at most 52 log files
+		}
+	}
+
+}
+
+example.com/files {
+	root /home/username/files
+	# View files in directory, has sorting in browser
+	browse
 }
 ```
 
