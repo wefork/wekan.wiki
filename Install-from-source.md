@@ -118,16 +118,16 @@ sudo systemctl enable wekan@username
 ## Rebuild source after changes
 
 ```
+sudo systemctl stop caddy@username
 cd ~/repos/wekan
-# CHANGES ON NEXT LINE: git pull, etc
 git pull
-# Continue rebuild
 npm install
 rm -rf .build
 meteor build .build --directory
 cd .build/bundle/programs/server
 npm install
 cd ~/repos
+sudo systemctl start caddy@username
 ```
 
 ## Caddy webserver config
