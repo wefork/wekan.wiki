@@ -97,7 +97,15 @@ RestartSec=10
 ; create a private temp folder that is not shared with other processes
 PrivateTmp=true
 ; limit the number of file descriptors, see `man systemd.exec` for more limit settings
-LimitNOFILE=8192
+LimitNOFILE=1048576
+LimitNPROC=64
+; create a private temp folder that is not shared with other processes
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
 
 [Install]
 WantedBy=multi-user.target
