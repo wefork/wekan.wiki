@@ -196,8 +196,8 @@ WantedBy=multi-user.target
 Start caddy and enable service:
 ```
 sudo systemctl daemon-reload
-sudo systemctl start caddy@user
-sudo systemctl enable caddy@user
+sudo systemctl start caddy@username
+sudo systemctl enable caddy@username
 ```
 
 ## Nginx webserver config
