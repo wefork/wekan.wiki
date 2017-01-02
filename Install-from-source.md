@@ -19,8 +19,11 @@ sudo apt install build-essential nodejs npm git curl
 cd /usr/bin
 sudo ln -s nodejs node
 sudo npm -g install npm
-sudo npm -g install n
-sudo n 0.10.48
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.0/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" # This loads nvm
+sudo nvm install 0.10.48
+sudo nvm use 0.10.48
 sudo npm install -g node-gyp
 sudo npm install -g fibers
 # Meteor 1.3.5.1
