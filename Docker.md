@@ -11,7 +11,7 @@ Then it will start the containers.
 #### Build the image and start the contaienrs with custom parameters ***(not recommended)***
 
 ```
-echo 'NODE_VERSION=v0.11.12' >> .env && \
+echo 'NODE_VERSION=v4.4.1' >> .env && \
 echo 'METEOR_RELEASE=1.4.2.3' >> .env && \
 echo 'NPM_VERSION=4.1.2' >> .env && \
 echo 'ARCHITECTURE=linux-x64' >> .env && \
@@ -49,7 +49,7 @@ sudo docker restart wekan-app;
 would be necessary to block signin again.
 
 
-Verify signup is blocked by running the following checks:
+#### Verify signup is blocked by running the following checks:
 
   - `sudo docker exec -ti wekan-app cat /build/programs/server/app/app.js | grep signUp` should return an empty string (nothing)
   - `sudo docker exec -ti wekan-app  cat /build/programs/server/app/app.js | grep showForgotPasswordLink` should return the
