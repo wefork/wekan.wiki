@@ -11,7 +11,7 @@ Then it will start the containers.
 #### Build the image and start the containers with custom parameters ***(not recommended)***
 
 ```
-echo 'NODE_VERSION=v4.4.1' >> .env && \
+echo 'NODE_VERSION=v6.6.0' >> .env && \
 echo 'METEOR_RELEASE=1.4.2.3' >> .env && \
 echo 'NPM_VERSION=4.1.2' >> .env && \
 echo 'ARCHITECTURE=linux-x64' >> .env && \
