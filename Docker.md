@@ -51,6 +51,7 @@ would be necessary to block signin again.
 
 #### Verify signup is blocked by running the following checks:
 
-  - `sudo docker exec -ti wekan-app cat /build/programs/server/app/app.js | grep signUp` should return an empty string (nothing)
-  - `sudo docker exec -ti wekan-app  cat /build/programs/server/app/app.js | grep showForgotPasswordLink` should return the
+`sudo docker exec -ti wekan-app cat /build/programs/server/app/app.js | grep signUp` should return an empty string (nothing)
+
+`sudo docker exec -ti wekan-app  cat /build/programs/server/app/app.js | grep showForgotPasswordLink` should return the
   string ` showForgotPasswordLink: true, forbidClientAccountCreation: true,`
