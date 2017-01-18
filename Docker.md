@@ -8,7 +8,7 @@ The above command will use the `mongo:3.4` image and will build the `wefork/weka
 Then it will start the containers.
 
 
-#### Build the image and start the contaienrs with custom parameters ***(not recommended)***
+#### Build the image and start the containers with custom parameters ***(not recommended)***
 
 ```
 echo 'NODE_VERSION=v4.4.1' >> .env && \
