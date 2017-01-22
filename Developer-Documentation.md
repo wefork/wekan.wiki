@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 Wekan is made with [Meteor](https://www.meteor.com). Thus the easiest way to
 start hacking is by installing the framework, cloning the git repository, and
@@ -25,7 +25,7 @@ any file of the source code, just play with it to see how it behaves!
 
 For further details look for the 'feature summaries' in the Wiki (still in progress) otherwise go through the git history and see how old features were built. Might I suggest the Start and Due date feature [wefork#26](https://github.com/wefork/wekan/pull/26)
 
-## Style guide
+# Style guide
 
 We follow the [meteor style guide](https://guide.meteor.com/code-style.html#javascript).
 
@@ -44,7 +44,7 @@ Please read the meteor style guide before making any significant contribution.
 - You are free to select what feature to work on.
 - Main point is to be friendly to those commenting of your code, and incorporate those suggestions that make most sense.
 
-## Translations
+# Translations
 
 If adding new features, please also support the internationalization features built in. Refer to the [Translations](https://github.com/wefork/wekan/wiki/Translations) wiki page. 
 
