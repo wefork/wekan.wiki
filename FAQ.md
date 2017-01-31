@@ -1,19 +1,15 @@
-## What is Wekan fork / Wefork?
+## What was Wekan fork / Wefork?
 
-Wefork was created because there were no pull requests reviewed and integrated at original [Wekan git repo](https://github.com/wekan/wekan) for some months. We are happy to merge back if main developer @mquandalle becomes more active.
+After 2016-09-02 there were no pull requests reviewed and integrated for nearly 2 months. At 2016-10-20 Wekan community created fork and started merging many bugfixes and new features into Wefork. 2017-01-29 Wekan main developer @mquandalle gave access to Wekan and at 2017-01-31 @xet7 started merging Wefork back to Wekan.
 
-## Why you should use Wefork?
+## Why many switched to Wefork?
 
-Wefork includes many bugfixes and features. We are not aware of any other actively maintained forks of Wekan.
+Wefork included many bugfixes and features. We were not aware of any other actively maintained forks of Wekan.
 
 ## Who uses Wefork?
 
 - [Sandstorm](https://sandstorm.io) developers have direct commit access and have committed to maintaining it for their Open Source users and Enterprise customers.
 - For original Wekan, there has been feature requests from individuals, and also from corporate users that use Wekan behind their firewall, installed locally for data privacy reasons.
-
-## Why some are still not using Wefork?
-
-They are waiting for some platforms or features to be added.
 
 ## Where is all Wefork info currently?
 
@@ -21,7 +17,7 @@ They are waiting for some platforms or features to be added.
 
 ## Where is latest code?
 
-Latest code is in devel branch, and it's currently used on production. See also [issue about master and devel branch](https://github.com/wefork/wekan/issues/34).
+Latest code is in devel branch. Merges to master are done during releases, although some use devel version in production also. See [issue about master and devel branch](https://github.com/wefork/wekan/issues/34).
 
 ## Is there a plugin system?
 
@@ -29,9 +25,9 @@ Some contributor could look at that. Anyway, with or without it, there will sett
 
 ## How you can help in adding features
 
-1) Check if the feature is already on the roadmap or [Wefork issues](https://github.com/wefork/wekan/issues)
+1) Check if the feature is already at [Wekan issues](https://github.com/wekan/wekan/issues) or [Wefork issues](https://github.com/wefork/wekan/issues). Wefork issues will be moved to Wekan issues.
 
-2) If not, create new Wefork issue. Please add info about:
+2) If not, create new Wekan issue. Please add info about:
 
 - Already existing original Wekan project issues, pull requests, existing code repos somewhere, forum discussions etc.
 - Text description or image how the feature should work.
