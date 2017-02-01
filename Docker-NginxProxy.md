@@ -60,7 +60,7 @@ services:
       - proxy-tier
 
   wekandb:
-    image: mongo:3.4
+    image: mongo:3.2.11
     container_name: wekan-db
     restart: always
     command: mongod --smallfiles --oplogSize 128
