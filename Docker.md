@@ -6,10 +6,14 @@ docker run -d --restart=always --name wekan-db mongo:3.2.11
 docker run -d --restart=always --name wekan --link "wekan-db:db" -e "MONGO_URL=mongodb://db" -e "ROOT_URL=http://localhost:8080" -p 8080:80 mquandalle/wekan:latest
 ```
 
-#### Build the image and start the containers
-
+#### Running from remote dockerhub images with `docker-compose`
 ```
-sudo docker-compose up -d
+sudo docker-compose pull & sudo docker-compose up -d --no-build
+```
+
+#### Running from locally built dockerhub images with `docker-compose`
+```
+sudo docker-compose up -d --build
 ```
 
 The above command will use the `mongo:3.2.11` image and will build the `wefork/wekan` image.
@@ -23,11 +27,8 @@ echo 'NODE_VERSION=v6.6.0' >> .env && \
 echo 'METEOR_RELEASE=1.4.2.3' >> .env && \
 echo 'NPM_VERSION=4.1.2' >> .env && \
 echo 'ARCHITECTURE=linux-x64' >> .env && \
-echo 'SRC_PATH=./' >> .env;
-
-sudo docker-compose down --rmi "local" && \
-sudo docker-compose build --force-rm --no-cache && \
-sudo docker-compose up -d;
+echo 'SRC_PATH=./' >> .env && \
+sudo docker-compose up -d --build
 ```
 
 #### Complete First Registration
