@@ -18,9 +18,8 @@ sudo apt-get install -y mongodb-org=3.2.11 mongodb-org-server=3.2.11 mongodb-org
 sudo systemctl start mongod
 sudo systemctl enable mongod
 # Node.js 0.10.48
-sudo apt install build-essential nodejs npm git curl
-cd /usr/bin
-sudo ln -s nodejs node
+sudo apt install build-essential nodejs nodejs-legacy npm git curl
+# TODO: Remove -g (if you uninstall npm, globally installed packages are left behind and your package manager doesn't know about them)
 sudo npm -g install n
 sudo n 0.10.48
 sudo npm install npm@latest -g
